@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Palette Kit gives you a small, ready-to-use set of CSS color tokens.">
+  <title>Palette Kit — CSS color tokens</title>
+  <style>
+    :root{color-scheme:light;--bg:#f4f3fc;--panel:#fff;--line:#dbd8ef;--quiet:#514b67;--ink:#201933;--violet:#5a3bc5;font-family:system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:var(--bg)}
+    a{color:inherit;text-underline-offset:.2em}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--violet);outline-offset:4px}
+    .frame{inline-size:min(calc(100% - 3rem),68rem);margin-inline:auto}
+    header{padding-block:1.4rem;display:flex;justify-content:space-between;align-items:center;border-block-end:1px solid var(--line);gap:1rem}
+    .brand{display:flex;align-items:center;gap:.65rem;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+    .mark{display:grid;grid-template-columns:repeat(2,7px);gap:3px;padding:.5rem;background:var(--violet);border-radius:.45rem}
+    .mark i{aspect-ratio:1;background:#fff;border-radius:1px}
+    .mark i:nth-child(2){opacity:.5}
+    .mark i:nth-child(4){opacity:.7}
+    nav a{font-size:.88rem;text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    .hero{padding-block:clamp(3rem,7vw,5.5rem) 2rem}
+    h1{margin:0;max-inline-size:16ch;font-size:clamp(2.8rem,6.6vw,5.9rem);line-height:.97;letter-spacing:-.077em;text-wrap:balance}
+    .hero p{margin:1rem 0 0;color:var(--quiet);max-inline-size:46ch;font-size:clamp(1rem,2vw,1.2rem);line-height:1.5}
+    .sample{display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;margin-block-end:3rem}
+    .card{min-inline-size:0;background:var(--panel);border:1px solid var(--line);border-radius:1rem;overflow:hidden}
+    .card h2{margin:0;font-size:1rem;letter-spacing:-.025em}
+    .card-header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;min-block-size:3.75rem;padding:.8rem 1rem}
+    .swatches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;padding:0;list-style:none}
+    .swatch-color{display:block;min-block-size:clamp(5rem,12vw,10rem);background:var(--sample);border-block:1px solid #20193311}
+    .swatch-label{display:grid;gap:.3rem;font-size:.73rem;padding:.7rem .55rem;overflow-wrap:anywhere}
+    .swatch-label span:first-child{font-weight:650}
+    .swatch-label code{font-size:.71rem;color:var(--quiet)}
+    pre{background:#25203a;color:#f7f2ff;padding:1rem;margin:0;min-block-size:calc(clamp(5rem,12vw,10rem) + 3.5rem);line-height:1.52;overflow:auto;font-size:.85rem}
+    .token{color:#cbbaff}
+    button{font:inherit;font-size:.78rem;padding:.4rem .65rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.45rem;cursor:pointer}
+    button:hover{background:#e8e2ff}
+    button[hidden]{display:none}
+    #copy-status{font-size:.78rem;color:var(--quiet);margin:0;padding-inline:.75rem}
+    #copy-status:not(:empty){padding-block:.65rem}
+    @media(max-width:46rem){.sample{grid-template-columns:1fr}.swatch-color{min-block-size:7rem}}
+    @media(max-width:24rem){.frame{inline-size:calc(100% - 2rem)}.swatch-label{padding-inline:.26rem;font-size:.65rem}.swatch-label code{font-size:.62rem}}
+  </style>
+</head>
+<body>
+  <header class="frame"><a class="brand" href="#home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Palette Kit</a><nav aria-label="Main"><a href="#tokens">CSS tokens</a></nav></header>
+  <main class="frame" id="home">
+    <div class="hero"><h1>A starting palette for your next site.</h1><p>Five colors for backgrounds, text, borders and interactive elements. Copy them as CSS custom properties.</p></div>
+    <div class="sample" id="tokens">
+      <section class="card" aria-labelledby="color-title">
+        <div class="card-header"><h2 id="color-title">Iris palette</h2></div>
+        <ul class="swatches">
+          <li><span class="swatch-color" style="--sample:#f4f3fc"></span><span class="swatch-label"><span>Canvas</span><code>#F4F3FC</code></span></li>
+          <li><span class="swatch-color" style="--sample:#fff"></span><span class="swatch-label"><span>Surface</span><code>#FFFFFF</code></span></li>
+          <li><span class="swatch-color" style="--sample:#dbd8ef"></span><span class="swatch-label"><span>Border</span><code>#DBD8EF</code></span></li>
+          <li><span class="swatch-color" style="--sample:#5a3bc5"></span><span class="swatch-label"><span>Accent</span><code>#5A3BC5</code></span></li>
+          <li><span class="swatch-color" style="--sample:#201933"></span><span class="swatch-label"><span>Ink</span><code>#201933</code></span></li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="code-title">
+        <div class="card-header"><h2 id="code-title">CSS custom properties</h2><button id="copy" type="button" hidden>Copy CSS</button></div>
+        <pre><code id="css"><span class="token">:root</span> {
+  --color-canvas: #f4f3fc;
+  --color-surface: #ffffff;
+  --color-border: #dbd8ef;
+  --color-accent: #5a3bc5;
+  --color-ink: #201933;
+}</code></pre>
+        <p id="copy-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const copy = document.getElementById("copy");
+    const status = document.getElementById("copy-status");
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.getElementById("css").textContent);
+          status.textContent = "CSS copied.";
+        } catch {
+          status.textContent = "Select the CSS to copy it.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
